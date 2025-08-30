@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Report: AI-Powered Crop Yield Optimization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm & Professional -->
+    <!-- Application Structure Plan: A tabbed navigation structure (Overview, Technology, Farmer Focus, Roadmap) was chosen to organize the report's content into logical, thematic sections. This non-linear approach allows users (e.g., investors, agronomists, tech experts) to directly access the information most relevant to them. The flow is designed for exploration: users get a high-level summary in 'Overview', can dive into technical details in 'Technology', understand the user-centric approach in 'Farmer Focus', and see the business plan in 'Roadmap'. This structure enhances usability by breaking down a complex topic into digestible, interactive modules. -->
+    <!-- Visualization & Content Choices: 
+        - Overview KPIs: Goal: Inform. Method: Large-font text cards. Interaction: None. Justification: Provides immediate, high-impact takeaways from the report.
+        - Technology - Model Comparison: Goal: Compare. Method: Bar Chart (Chart.js). Interaction: Filter buttons to highlight model types. Justification: Allows interactive comparison of technical components.
+        - Technology - Data Flow: Goal: Organize. Method: HTML/CSS Diagram. Interaction: Hover effects on steps to show details. Justification: Visually simplifies a complex process without using prohibited graphics libraries.
+        - Farmer Focus - Accessibility: Goal: Compare/Inform. Method: Donut Chart (Chart.js) with a dynamic stat. Interaction: A toggle updates the 'Reachable Farmers' stat, demonstrating the impact of the voice feature. Justification: Clearly visualizes the problem and interactively demonstrates the solution's value.
+        - Roadmap - Phased Plan: Goal: Change. Method: Horizontal Bar Chart (Chart.js). Interaction: Clicking on a phase updates a detailed text panel. Justification: Provides a clear, interactive timeline of the project's development and financial needs.
+        - All choices confirm NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4; /* Warm neutral background */
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #005A9C; /* Primary Accent */
+            color: #005A9C;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        .kpi-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px -1px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            text-align: center;
+            border-left: 5px solid #005A9C;
+        }
+        .flow-step {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px -4px rgba(0,90,156,0.2);
+        }
+        .phase-bar {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .phase-bar:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="text-[#333333]">
+
+    <div class="min-h-screen">
+        <header class="bg-white shadow-sm">
+            <div class="container mx-auto px-6 py-4">
+                <h1 class="text-3xl font-bold text-center text-[#003B64]">AI-Powered Agriculture Platform</h1>
+                <p class="text-center text-lg text-gray-600 mt-1">An Interactive Exploration of the Project Initiative</p>
+            </div>
+        </header>
+
+        <nav class="bg-white border-b border-gray-200">
+            <div class="container mx-auto flex justify-center space-x-4 sm:space-x-8">
+                <button class="tab-button active py-4 px-2 sm:px-4 text-sm sm:text-base font-semibold text-gray-500 hover:text-[#005A9C]" onclick="showTab('overview')">Overview</button>
+                <button class="tab-button py-4 px-2 sm:px-4 text-sm sm:text-base font-semibold text-gray-500 hover:text-[#005A9C]" onclick="showTab('technology')">The Technology</button>
+                <button class="tab-button py-4 px-2 sm:px-4 text-sm sm:text-base font-semibold text-gray-500 hover:text-[#005A9C]" onclick="showTab('farmer-focus')">Farmer Focus</button>
+                <button class="tab-button py-4 px-2 sm:px-4 text-sm sm:text-base font-semibold text-gray-500 hover:text-[#005A9C]" onclick="showTab('roadmap')">Business Roadmap</button>
+            </div>
+        </nav>
+
+        <main class="container mx-auto p-4 md:p-8">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-[#003B64] mb-2">Project Vision: Data-Driven Farming for All</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">This section provides a high-level summary of the project's goals and potential impact. The core objective is to create a scalable AI platform that delivers actionable insights to small-scale farmers, boosting productivity and supporting sustainable agriculture through technology.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="kpi-card">
+                        <h3 class="text-xl font-bold text-gray-500">Productivity Goal</h3>
+                        <p class="text-5xl font-extrabold text-[#005A9C] my-2">+10%</p>
+                        <p class="text-lg font-semibold text-[#003B64]">Minimum Yield Increase</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h3 class="text-xl font-bold text-gray-500">Market Opportunity</h3>
+                        <p class="text-5xl font-extrabold text-[#005A9C] my-2">19.48%</p>
+                        <p class="text-lg font-semibold text-[#003B64]">Global AI in Ag CAGR</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h3 class="text-xl font-bold text-gray-500">Core Feature</h3>
+                        <p class="text-5xl font-extrabold text-[#005A9C] my-2">🗣️</p>
+                        <p class="text-lg font-semibold text-[#003B64]">Regional Language Support</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Tab -->
+            <div id="technology" class="tab-content">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-[#003B64] mb-2">The Engine Behind the Insights</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">Explore the technical foundation of the platform. This involves a sophisticated data fusion process and the use of advanced machine learning models to translate raw data into precise, actionable recommendations for farmers. Interact with the elements below to learn more.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#003B64] mb-4">ML Model Performance</h3>
+                        <p class="text-gray-600 mb-4">The platform's accuracy depends on using the right tools. This chart compares the predictive accuracy of different machine learning models. Use the buttons to highlight specific model categories.</p>
+                        <div class="flex justify-center space-x-2 mb-4">
+                            <button id="filter-all" class="px-3 py-1 text-sm bg-[#005A9C] text-white rounded-full">All</button>
+                            <button id="filter-nn" class="px-3 py-1 text-sm bg-gray-200 rounded-full">Neural Nets</button>
+                             <button id="filter-other" class="px-3 py-1 text-sm bg-gray-200 rounded-full">Others</button>
+                        </div>
+                        <div class="chart-container h-80">
+                            <canvas id="modelChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#003B64] mb-4">Data Fusion Flow</h3>
+                        <p class="text-gray-600 mb-4">Data from multiple sources is integrated to create a holistic view. Hover over each step in the process to see a brief description of its role.</p>
+                        <div class="space-y-2">
+                            <div class="flow-step bg-gray-50 rounded-lg p-3 border-l-4 border-gray-300" data-info="Historical agricultural data (e.g., from UPAg, ICRISAT) is used to train the foundational prediction models.">
+                                <h4 class="font-semibold">1. Ingest Historical Data</h4>
+                            </div>
+                            <div class="text-center text-2xl text-gray-400">↓</div>
+                            <div class="flow-step bg-gray-50 rounded-lg p-3 border-l-4 border-gray-300" data-info="Live data streams from weather APIs, in-field soil sensors, and satellite imagery are continuously collected.">
+                                <h4 class="font-semibold">2. Collect Real-Time Data</h4>
+                            </div>
+                             <div class="text-center text-2xl text-gray-400">↓</div>
+                            <div class="flow-step bg-gray-50 rounded-lg p-3 border-l-4 border-gray-300" data-info="The AI engine processes the fused dataset using its trained models to generate crop yield forecasts.">
+                                <h4 class="font-semibold">3. AI Prediction Engine</h4>
+                            </div>
+                             <div class="text-center text-2xl text-gray-400">↓</div>
+                            <div class="flow-step bg-gray-50 rounded-lg p-3 border-l-4 border-gray-300" data-info="The platform translates predictions into simple, actionable advice for optimizing irrigation, fertilization, etc.">
+                                <h4 class="font-semibold">4. Generate Recommendations</h4>
+                            </div>
+                        </div>
+                        <div id="flow-info" class="mt-4 p-3 bg-[#E6F0F6] rounded-lg text-sm text-[#003B64] h-16 flex items-center justify-center">Hover over a step to see details.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farmer Focus Tab -->
+            <div id="farmer-focus" class="tab-content">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-[#003B64] mb-2">Designing for Accessibility and Trust</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">The platform's success is not just about technology; it's about usability. This section focuses on the primary user: the small-scale farmer. We address the critical challenges of digital literacy and language barriers to ensure the tool is genuinely helpful and widely adopted.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                     <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#003B64] mb-4">Overcoming the Language Barrier</h3>
+                        <p class="text-gray-600 mb-4">A significant portion of the target user base faces language and literacy challenges. The chart illustrates the breakdown. Our solution must be inclusive to be effective.</p>
+                        <div class="chart-container h-64 sm:h-80">
+                            <canvas id="languageChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                        <h3 class="text-xl font-bold text-[#003B64] mb-4">Impact of Voice-Enabled Interface</h3>
+                        <p class="text-gray-600 mb-6">A text-only app has limited reach. By adding voice support in regional languages, we can dramatically increase the number of farmers who can benefit. Use the toggle below to see the difference.</p>
+                        <div class="flex items-center justify-center space-x-3 my-4">
+                            <span class="text-gray-600">Text Only</span>
+                            <label for="voiceToggle" class="flex items-center cursor-pointer">
+                                <div class="relative">
+                                    <input type="checkbox" id="voiceToggle" class="sr-only">
+                                    <div class="block bg-gray-300 w-14 h-8 rounded-full"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
+                                </div>
+                            </label>
+                            <span class="text-gray-600 font-semibold">Voice Enabled</span>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-lg text-gray-500">Total Reachable Farmers</p>
+                            <p id="reachableFarmersStat" class="text-5xl font-extrabold text-[#005A9C] transition-all duration-300">30%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap Tab -->
+            <div id="roadmap" class="tab-content">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-[#003B64] mb-2">From Concept to Commercialization</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">This section outlines the strategic, phased approach for developing and scaling the platform. The roadmap balances technical development with user testing and market entry. Click on each phase in the chart to view its specific goals and required investment.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                         <h3 class="text-xl font-bold text-[#003B64] mb-4">Development & Investment Phases</h3>
+                        <div class="chart-container w-full h-96 max-w-none">
+                            <canvas id="roadmapChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-[#003B64] mb-4">Phase Details</h3>
+                        <div id="phase-details" class="space-y-4">
+                            <!-- Details will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script>
+let modelChart, roadmapChart;
+
+const palette = {
+    primary: '#005A9C',
+    secondary: '#7BAFD4',
+    accent: '#FFA500',
+    dark: '#003B64',
+    light: '#E6F0F6',
+    text: '#333333',
+};
+
+const modelData = {
+    labels: ['Regression', 'Deep Neural Nets', 'Bayes Net', 'Gradient Boosting'],
+    datasets: [{
+        label: 'Predictive Accuracy',
+        data: [65, 92, 88, 95],
+        backgroundColor: [palette.secondary, palette.primary, palette.secondary, palette.primary],
+        category: ['other', 'nn', 'other', 'nn']
+    }]
+};
+
+const roadmapData = {
+    phases: [
+        { name: "Phase 1: MVP & Pilot", duration: 12, cost: 75, details: "Develop core prediction model for one crop in one region. Build a basic voice-enabled interface and conduct a pilot with 100 farmers. Secure seed funding." },
+        { name: "Phase 2: Product Expansion", duration: 18, cost: 150, details: "Expand to 5 crops and 3 regions. Enhance UI/UX based on pilot feedback. Integrate more data sources (satellite, advanced weather). Secure Series A funding." },
+        { name: "Phase 3: Scale & Enterprise", duration: 24, cost: 200, details: "Achieve national coverage. Develop a B2B analytics dashboard for agribusinesses. Explore international markets. Aim for profitability and secure Series B." }
+    ]
+};
+
+const tooltipTitleCallback = (tooltipItems) => {
+    const item = tooltipItems[0];
+    let label = item.chart.data.labels[item.dataIndex];
+    if (Array.isArray(label)) return label.join(' ');
+    return label;
+};
+
+function showTab(tabName) {
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => content.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+
+    const buttons = document.querySelectorAll('.tab-button');
+    buttons.forEach(button => button.classList.remove('active'));
+    document.querySelector(`[onclick="showTab('${tabName}')"]`).classList.add('active');
+}
+
+function updatePhaseDetails(phaseIndex) {
+    const detailsContainer = document.getElementById('phase-details');
+    if (phaseIndex === null || phaseIndex === undefined) {
+         detailsContainer.innerHTML = `<div class="text-center text-gray-500 p-4">Click a phase on the left to see details.</div>`;
+         return;
+    }
+    const phase = roadmapData.phases[phaseIndex];
+    detailsContainer.innerHTML = `
+        <h4 class="font-bold text-lg text-[#003B64]">${phase.name}</h4>
+        <p><span class="font-semibold">Duration:</span> ~${phase.duration} months</p>
+        <p><span class="font-semibold">Est. Cost:</span> $${phase.cost}k</p>
+        <p class="text-sm text-gray-600">${phase.details}</p>
+    `;
+}
+
+function initializeCharts() {
+    const modelCtx = document.getElementById('modelChart').getContext('2d');
+    modelChart = new Chart(modelCtx, {
+        type: 'bar',
+        data: modelData,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { callbacks: { title: tooltipTitleCallback } } },
+            scales: { y: { beginAtZero: true, max: 100, title: { display: true, text: 'Accuracy (%)' } } }
+        }
+    });
+
+    const languageCtx = document.getElementById('languageChart').getContext('2d');
+    new Chart(languageCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['English/Hindi Literate', 'Regional Language Only', 'Low Digital Literacy'],
+            datasets: [{
+                data: [30, 45, 25],
+                backgroundColor: [palette.primary, palette.secondary, palette.accent],
+                borderColor: '#F8F7F4',
+                borderWidth: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { title: tooltipTitleCallback } } }
+        }
+    });
+
+    const roadmapCtx = document.getElementById('roadmapChart').getContext('2d');
+    roadmapChart = new Chart(roadmapCtx, {
+        type: 'bar',
+        data: {
+            labels: roadmapData.phases.map(p => p.name),
+            datasets: [{
+                label: 'Duration (Months)',
+                data: roadmapData.phases.map(p => p.duration),
+                backgroundColor: palette.secondary,
+                borderColor: palette.primary,
+                borderWidth: 1,
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            onClick: (event, elements) => {
+                if (elements.length > 0) {
+                    const index = elements[0].index;
+                    updatePhaseDetails(index);
+                }
+            }
+        }
+    });
+}
+
+function setupInteractions() {
+    document.getElementById('filter-all').addEventListener('click', () => {
+        modelChart.data.datasets[0].backgroundColor = modelData.datasets[0].backgroundColor;
+        modelChart.update();
+    });
+    document.getElementById('filter-nn').addEventListener('click', () => {
+        modelChart.data.datasets[0].backgroundColor = modelData.datasets[0].category.map(c => c === 'nn' ? palette.primary : 'rgba(200, 200, 200, 0.5)');
+        modelChart.update();
+    });
+    document.getElementById('filter-other').addEventListener('click', () => {
+        modelChart.data.datasets[0].backgroundColor = modelData.datasets[0].category.map(c => c === 'other' ? palette.primary : 'rgba(200, 200, 200, 0.5)');
+        modelChart.update();
+    });
+
+    const flowSteps = document.querySelectorAll('.flow-step');
+    const flowInfo = document.getElementById('flow-info');
+    flowSteps.forEach(step => {
+        step.addEventListener('mouseenter', () => {
+            flowInfo.textContent = step.dataset.info;
+        });
+    });
+
+    const voiceToggle = document.getElementById('voiceToggle');
+    const reachableStat = document.getElementById('reachableFarmersStat');
+    const dot = voiceToggle.nextElementSibling.querySelector('.dot');
+    voiceToggle.addEventListener('change', () => {
+        if (voiceToggle.checked) {
+            reachableStat.textContent = '75%';
+            dot.style.transform = 'translateX(1.5rem)';
+        } else {
+            reachableStat.textContent = '30%';
+            dot.style.transform = 'translateX(0)';
+        }
+    });
+}
+
+window.onload = () => {
+    initializeCharts();
+    setupInteractions();
+    updatePhaseDetails(0); // Show first phase details by default
+};
+</script>
+
+</body>
+</html>
